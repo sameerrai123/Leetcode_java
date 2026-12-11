@@ -1,0 +1,54 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+public class Codec {
+
+    // Encodes a tree to a single string.
+    public String serialize(TreeNode root) {
+        StringBuilder sb = new StringBuilder();
+        build(sb , root);
+        return sb.toString();
+    }
+
+    public void build(StringBuilder sb , TreeNode root){
+        if(root == null){
+            sb.append("#").append(",");
+            return;
+        }
+
+        sb.append(root.val).append(",");
+        build(sb , root.left);
+        build(sb , root.right);
+    }
+
+    // Decodes your encoded data to tree.
+    public TreeNode deserialize(String data) {
+        Queue<String> q = new ArrayDeque<>(Arrays.asList(data.split(",")));
+        return buildTree(q);
+    }
+
+    public TreeNode buildTree(Queue<String> q){
+        String word = q.poll();
+
+        if(word.equals("#")){
+            return null;
+        }
+
+        TreeNode node = new TreeNode(Integer.parseInt(word));
+        node.left = buildTree(q);
+        node.right = buildTree(q);
+
+        return node;
+    }
+}
+
+// Your Codec object will be instantiated and called as such:
+// Codec ser = new Codec();
+// Codec deser = new Codec();
+// TreeNode ans = deser.deserialize(ser.serialize(root));
